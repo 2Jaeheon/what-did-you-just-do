@@ -1,0 +1,38 @@
+/* 이름이 모두 wdyjd로 시작해서 제타의 화면과 섞이지 않습니다. */
+.wdyjd { position: fixed; z-index: 20; display: flex; flex-direction: column; align-items: flex-start; gap: 6px; padding: 0 8px; box-sizing: border-box; pointer-events: none; color: #fff; font-size: 13px; line-height: 1.5; word-break: keep-all; }
+.wdyjd [hidden], .wdyjd[hidden] { display: none !important; }
+.wdyjd button { margin: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
+.wdyjd button:focus-visible { outline: 2px solid #a78bfa; outline-offset: 2px; }
+
+/* 토글이 말풍선을 덮지 않게 입력창 위에 자리를 만듭니다. */
+div:has(> [data-testid='composer-input-box']) { padding-top: 42px !important; }
+
+.wdyjd-bar { display: flex; align-items: center; gap: 6px; max-width: 100%; }
+.wdyjd-chip, .wdyjd-card, .wdyjd .wdyjd-toggle { pointer-events: auto; border: 1px solid #3a3a3d; background: #242426; }
+
+.wdyjd .wdyjd-toggle { display: flex; align-items: center; gap: 8px; flex: none; height: 32px; padding: 0 12px 0 8px; border-radius: 16px; color: #a1a1aa; }
+.wdyjd-toggle i { width: 28px; height: 16px; border-radius: 8px; background: #55555a; transition: background 0.15s; }
+.wdyjd-toggle i::before { content: ''; display: block; width: 12px; height: 12px; margin: 2px; border-radius: 50%; background: #fff; transition: transform 0.15s; }
+.wdyjd .wdyjd-toggle[aria-checked='true'] { color: #fff; }
+.wdyjd-toggle[aria-checked='true'] i { background: #7c5cff; }
+.wdyjd-toggle[aria-checked='true'] i::before { transform: translateX(12px); }
+
+.wdyjd-chip { display: flex; align-items: center; min-width: 0; height: 32px; border-radius: 16px; }
+.wdyjd-chip span { padding-left: 12px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.wdyjd .wdyjd-chip button { flex: none; height: 100%; min-width: 32px; color: #a1a1aa; }
+.wdyjd .wdyjd-chip button:hover { color: #fff; }
+.wdyjd-status { padding: 0 4px; color: #d4d4d8; text-shadow: 0 0 6px #151516; }
+.wdyjd-status:empty { display: none; }
+
+.wdyjd-card { max-width: min(340px, 100%); padding: 14px 16px; border-radius: 14px; box-sizing: border-box; box-shadow: 0 6px 24px #0008; }
+.wdyjd-card strong { font-size: 14px; font-weight: 600; }
+.wdyjd-card p { margin: 6px 0 0; color: #d4d4d8; }
+.wdyjd-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 12px; }
+.wdyjd .wdyjd-actions button { padding: 6px 14px; border-radius: 10px; background: #38383b; }
+.wdyjd .wdyjd-actions .wdyjd-primary { background: #6d4aff; }
+
+/* 내 말풍선에서 지문을 가립니다. */
+[data-wdyjd-hidden] { display: none !important; }
+
+/* 전송되는 짧은 순간에 지문이 보이지 않게 합니다. */
+[data-wdyjd-sending] { -webkit-text-fill-color: transparent !important; }

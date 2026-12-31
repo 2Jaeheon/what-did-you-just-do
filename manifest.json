@@ -1,12 +1,14 @@
 {
   "manifest_version": 3,
   "name": "방금 뭐 한 거야?",
-  "version": "0.1.0",
-  "description": "썼다 지운 말, 캐릭터가 다 봤어요.",
+  "version": "1.0.0",
+  "description": "썼다 지운 말을 캐릭터가 눈치채는 제타용 익스텐션",
+  "permissions": ["storage"],
   "content_scripts": [
     {
       "matches": ["https://frame.pingpong.ai/*"],
-      "js": ["src/main.js"],
+      "js": ["src/config.js", "src/detect.js", "src/attach.js", "src/ui.js", "src/main.js"],
+      "css": ["src/ui.css"],
       "all_frames": true
     }
   ]
