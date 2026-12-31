@@ -42,11 +42,22 @@ function countEdits(piece, text) {
 // "안 괜찮아"를 "괜찮아"로 고치면 글자는 비슷해도 뜻이 반대입니다.
 const isNegative = (text) => /(^|\s)(안(?!녕|아)|못)|않|없|싫/.test(text);
 
+// 반대로 "좋아해"를 "안 좋아해"나 "좋아하지 않아"로 바꿨는지 봅니다. 앞뒤 낱말만 보므로 다른 문장의 "안"은 세지 않습니다.
+function isNegatedIn(word, text) {
+  const isLike = (other) => countEdits(word, other) <= toJamo(word).length * CONFIG.TYPO_RATIO;
+  const words = wordsOf(text);
+  return words.some((other, i) =>
+    (/^(안|못)$/.test(words[i - 1]) && isLike(other)) ||
+    (/^(안|못)/.test(other) && other.length > word.length && isLike(other.slice(1))) ||
+    (/지$/.test(other) && /^(않|못)/.test(words[i + 1]) && isLike(other)));
+}
+
 // 지운 말이 지금 입력창에 이미 있거나, 오타를 고친 것인지 봅니다.
 function isSame(words, current) {
   if (!lettersOf(current)) return false;
   if (toJamo(lettersOf(words)).startsWith(toJamo(lettersOf(current)))) return true; // 같은 말을 다시 쓰는 중
   if (isNegative(words) && !isNegative(current)) return false;
+  if (!isNegative(words) && isNegatedIn(wordsOf(words).at(-1), current)) return false;
   const isClose = (piece, min) => countEdits(piece, current) <= Math.max(min, toJamo(piece).length * CONFIG.TYPO_RATIO);
   // 한국어는 마지막 낱말에서 뜻이 정해지므로 따로 한 번 더 봅니다. "면접 떨어졌어"와 "면접 봤어"는 다른 말입니다.
   return isClose(lettersOf(words), 0) && isClose(wordsOf(words).at(-1), 2);

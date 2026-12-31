@@ -70,6 +70,11 @@ test('오타를 고쳤거나 거의 같은 말은 뺀다', () => {
 test('글자는 비슷해도 뜻이 반대면 찾는다', () => {
   assert.equal(rewrite('안 괜찮아', '괜찮아'), '안 괜찮아');
   assert.equal(rewrite('안녕 뭐 하니', '안뇽 뭐 하니'), null); // "안녕"의 "안"은 부정이 아닙니다.
+  assert.equal(rewrite('안녕하세여', '안녕하세요'), null);
+  assert.equal(rewrite('좋아해', '안 좋아해'), '좋아해');
+  assert.equal(rewrite('좋아해', '안좋아해'), '좋아해');
+  assert.equal(rewrite('나 너 좋아해', '나 너 좋아하지 않아'), '나 너 좋아해');
+  assert.equal(rewrite('보고 시퍼', '보고 싶어 근데 못 가'), null); // "못"이 다른 낱말에 붙었습니다.
 });
 
 test('짧거나 내용이 없는 말은 뺀다', () => {
